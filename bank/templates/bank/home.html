@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ tenant.name }} - Banking System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #007bff;
+        }
+        .tenant-info {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .section {
+            margin-bottom: 30px;
+        }
+        .section h3 {
+            color: #007bff;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+        }
+        .api-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        .api-endpoint {
+            background: #e9ecef;
+            padding: 10px;
+            border-radius: 3px;
+            font-family: monospace;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏦 Banking System</h1>
+            <h2>{{ tenant.name }}</h2>
+        </div>
+
+        <div class="tenant-info">
+            <h3>Region Information</h3>
+            <p><strong>Region:</strong> {{ tenant.region }}</p>
+            <p><strong>Schema:</strong> {{ tenant.schema_name }}</p>
+            <p><strong>Created:</strong> {{ tenant.created_on }}</p>
+        </div>
+
+        <div class="section">
+            <h3>Customers ({{ customers.count }})</h3>
+            {% if customers %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Created</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for customer in customers %}
+                        <tr>
+                            <td>{{ customer.name }}</td>
+                            <td>{{ customer.age|default:"N/A" }}</td>
+                            <td>{{ customer.created_at|date:"M d, Y H:i" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>No customers found. <a href="/admin/">Add some in the admin panel</a></p>
+            {% endif %}
+        </div>
+
+        <div class="section">
+            <h3>Accounts ({{ accounts.count }})</h3>
+            {% if accounts %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Account Number</th>
+                            <th>Balance</th>
+                            <th>Created</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for account in accounts %}
+                        <tr>
+                            <td>{{ account.customer.name }}</td>
+                            <td>{{ account.account_number }}</td>
+                            <td>₹{{ account.balance }}</td>
+                            <td>{{ account.created_at|date:"M d, Y H:i" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>No accounts found. <a href="/admin/">Add some in the admin panel</a></p>
+            {% endif %}
+        </div>
+
+        <div class="api-section">
+            <h3>API Endpoints</h3>
+            <p>This tenant has the following API endpoints available:</p>
+            <div class="api-endpoint">GET /api/customers/ - List all customers</div>
+            <div class="api-endpoint">POST /api/customers/ - Create a new customer</div>
+            <div class="api-endpoint">GET /api/accounts/ - List all accounts</div>
+            <div class="api-endpoint">POST /api/accounts/ - Create a new account</div>
+            <p><a href="/admin/">Admin Panel</a></p>
+        </div>
+    </div>
+</body>
+</html>
